@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.AspNetCore.Identity.UI.UIFrameworkAttribute("Bootstrap5")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("my-api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5ba44f3f796aba64c3206448a0412a46f263c717")]
 [assembly: System.Reflection.AssemblyProductAttribute("my-api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("my-api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

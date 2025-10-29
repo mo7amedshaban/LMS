@@ -1,34 +1,67 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using my_api.Extentions;
+using my_api.Models;
+using my_api.Data;
+using AutoMapper;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-//swagger
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-builder.Services.AddDbContext<my_api.Data.AppDbContext>(options =>
+// --- 1. ADD SERVICES ---
+
+// Identity Configuration (Must be registered before AutoMapper in some cases)
+builder.Services.AddIdentity<AppUser, IdentityRole>()
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddDefaultTokenProviders();
+
+// EF Core DbContext (must be registered)
+builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
-builder.Services.AddControllers();//.AddNewtonsoftJson(); // Add this line
+
+// AutoMapper Registration
+builder.Services.AddAutoMapper(cfg => {  }, typeof(Program).Assembly);
+
+// JWT Custom Authentication (Calling your Extension Method) // for read Bearer Token
+builder.Services.AddCustomJwtAuth(builder.Configuration);
+
+// API/Controller Services
+builder.Services.AddControllers(); //.AddNewtonsoftJson(); // Add this line
+builder.Services.AddOpenApi(); // AddOpenApi and Swagger services
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerJwtAuth(); //AddSwaggerGen();  this is default package , Customized it
+
 
 var app = builder.Build();
+
+// --- 2. MIDDLEWARE CONFIGURATION ---
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
-    // تمكين Swagger Middleware
     app.UseSwagger();
-    // تمكين Swagger UI Middleware
     app.UseSwaggerUI();
+    app.MapOpenApi();
 }
-
-app.MapControllers(); // Add this line
 
 app.UseHttpsRedirection();
 
+// 💡 CORRECT ORDER IS CRITICAL FOR SECURITY MIDDLEWARE!
+
+// 1. Authentication: Reads the JWT token and creates the HttpContext.User
+app.UseAuthentication(); 
+
+// 2. Authorization: Checks if the user (Identity) has permission to access the resource
+app.UseAuthorization(); 
+
+// 3. Routing/Endpoints: Maps the request to the correct Controller Action
+app.MapControllers(); // This enables routing for all [ApiController] classes
+
+// Example Minimal API endpoint (must be added after UseAuthorization to be protected)
 var summaries = new[]
 {
     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"

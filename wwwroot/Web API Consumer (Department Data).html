@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Consumer (Department Data)</title>
+    <!-- Loading Tailwind CSS for aesthetics -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for better aesthetics */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .data-output {
+            min-height: 200px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8 min-h-screen flex items-center justify-center">
+
+<div class="container bg-white shadow-xl rounded-xl p-6 sm:p-10 w-full">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">Web API Department Data Viewer</h1>
+
+    <p class="text-sm text-gray-600 mb-6 text-center">
+        Please enter a valid JWT token (obtained from `/api/auth/login`) to access protected data.
+    </p>
+
+    <!-- Token Input Section -->
+    <div class="mb-6">
+        <label for="jwtToken" class="block text-sm font-medium text-gray-700 mb-2">JWT Bearer Token:</label>
+        <input type="text" id="jwtToken" placeholder="Paste the complete token here (without the word Bearer)"
+               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 shadow-sm transition duration-150">
+    </div>
+
+    <!-- API Endpoint and Button -->
+    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+        <input type="text" id="apiEndpoint" value="http://localhost:5076/api/Department" disabled
+               class="flex-grow px-4 py-2 bg-gray-100 border border-gray-300 rounded-lg text-sm text-gray-600 cursor-not-allowed">
+
+        <button id="fetchButton"
+                class="w-full sm:w-auto px-6 py-2 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 transition duration-150 transform hover:scale-[1.02] active:scale-100 disabled:opacity-50 disabled:cursor-not-allowed">
+            Fetch Department Data (GET)
+        </button>
+    </div>
+
+    <!-- Output and Status -->
+    <div class="mb-4">
+        <h2 class="text-xl font-semibold text-gray-800 mb-3">API Response:</h2>
+        <div id="statusMessage" class="mb-3 p-2 text-sm rounded-lg"></div>
+
+        <pre id="dataOutput" class="data-output bg-gray-50 border border-gray-200 rounded-lg p-4 text-sm text-gray-900 overflow-auto"></pre>
+    </div>
+
+</div>
+
+<script>
+    // Set the default API URL to the user's request
+    const DEFAULT_API_URL = "http://localhost:5076/api/Department";
+
+    document.getElementById('apiEndpoint').value = DEFAULT_API_URL;
+
+    document.getElementById('fetchButton').addEventListener('click', fetchData);
+
+    const statusMessage = document.getElementById('statusMessage');
+    const dataOutput = document.getElementById('dataOutput');
+    const fetchButton = document.getElementById('fetchButton');
+
+    function setStatus(message, type = 'info') {
+        statusMessage.textContent = message;
+        statusMessage.className = `mb-3 p-2 text-sm rounded-lg ${
+            type === 'success' ? 'bg-green-100 text-green-700' :
+                type === 'error' ? 'bg-red-100 text-red-700 font-bold' :
+                    'bg-blue-100 text-blue-700'
+        }`;
+    }
+
+    async function fetchData() {
+        const token = document.getElementById('jwtToken').value.trim();
+        const endpoint = document.getElementById('apiEndpoint').value;
+
+        if (!token) {
+            setStatus("Please enter the JWT token first.", 'error');
+            dataOutput.textContent = '';
+            return;
+        }
+
+        setStatus("Sending Request...", 'info');
+        dataOutput.textContent = '';
+        fetchButton.disabled = true;
+
+        try {
+            const response = await fetch(endpoint, {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`, // Adding the token as Bearer
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            fetchButton.disabled = false;
+
+            const data = await response.json();
+
+            if (response.ok) {
+                setStatus(`Success! Response Status: ${response.status}`, 'success');
+                dataOutput.textContent = JSON.stringify(data, null, 2);
+            } else {
+                // Authentication failure (401) or Server failure (500)
+                setStatus(`Failure: Response Status ${response.status}. Server Error:`, 'error');
+                dataOutput.textContent = JSON.stringify(data, null, 2);
+
+                if (response.status === 401 || response.status === 403) {
+                    setStatus(`Authentication Failed: Ensure the token is valid and correct. Status: ${response.status}`, 'error');
+                }
+            }
+
+        } catch (error) {
+            fetchButton.disabled = false;
+            setStatus(`Connection Error: ${error.message}`, 'error');
+            dataOutput.textContent = 'Check that your API is running and the URL is correct.';
+        }
+    }
+</script>
+
+</body>
+</html>

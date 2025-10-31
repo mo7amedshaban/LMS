@@ -1,12 +1,20 @@
 {
   "Version": 1,
-  "Hash": "cOXXAEUcyjdxmrngw8YomdSh1XOpyg8qzPne6QjR+d0=",
+  "Hash": "sX2bDd78b0h+0XhBXHnYGQYjM47jyhIliRl690IbYns=",
   "Source": "my-api",
   "BasePath": "_content/my-api",
   "Mode": "Default",
   "ManifestType": "Build",
   "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "my-api/wwwroot",
+      "Source": "my-api",
+      "ContentRoot": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/wwwroot/",
+      "BasePath": "_content/my-api",
+      "Pattern": "**"
+    }
+  ],
   "Assets": [
     {
       "Identity": "/Users/mohamedshaban/.nuget/packages/microsoft.aspnetcore.identity.ui/9.0.10/staticwebassets/V5/css/site.css",
@@ -2109,6 +2117,27 @@
       "OriginalItemSpec": "/Users/mohamedshaban/.nuget/packages/microsoft.aspnetcore.identity.ui/9.0.10/staticwebassets/V5/css/site.css"
     },
     {
+      "Identity": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/obj/Debug/net9.0/compressed/ors2muqapl-pub0yiks9r.gz",
+      "SourceId": "my-api",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/obj/Debug/net9.0/compressed/",
+      "BasePath": "_content/my-api",
+      "RelativePath": "Web API Consumer (Department Data)#[.{fingerprint=pub0yiks9r}]?.html.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/wwwroot/Web API Consumer (Department Data).html",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "gkv0fyqa36",
+      "Integrity": "0Pa7ncFsAFoqtHybLsR1lVdUKVxUg6M/QH89LVSfySo=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/wwwroot/Web API Consumer (Department Data).html"
+    },
+    {
       "Identity": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/obj/Debug/net9.0/compressed/oxk5o6czdw-fvhpjtyr6v.gz",
       "SourceId": "Microsoft.AspNetCore.Identity.UI",
       "SourceType": "Package",
@@ -2632,6 +2661,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "/Users/mohamedshaban/.nuget/packages/microsoft.aspnetcore.identity.ui/9.0.10/staticwebassets/V5/lib/bootstrap/dist/js/bootstrap.js"
+    },
+    {
+      "Identity": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/wwwroot/Web API Consumer (Department Data).html",
+      "SourceId": "my-api",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/wwwroot/",
+      "BasePath": "_content/my-api",
+      "RelativePath": "Web API Consumer (Department Data)#[.{fingerprint}]?.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "pub0yiks9r",
+      "Integrity": "AWZIDtBhng5wGFLjzi9XnQ/5gVLLudZ0zBsMgIe6Ktk=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/Web API Consumer (Department Data).html"
     }
   ],
   "Endpoints": [
@@ -11163,6 +11213,304 @@
         {
           "Name": "integrity",
           "Value": "sha256-F1wMlgb/juW08DFUssW6Pm9EBKfjXXRiSK0F5FgXxJU="
+        }
+      ]
+    },
+    {
+      "Route": "Web API Consumer (Department Data).html",
+      "AssetFile": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/obj/Debug/net9.0/compressed/ors2muqapl-pub0yiks9r.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000510725230"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1957"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"0Pa7ncFsAFoqtHybLsR1lVdUKVxUg6M/QH89LVSfySo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 30 Oct 2025 08:36:53 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"AWZIDtBhng5wGFLjzi9XnQ/5gVLLudZ0zBsMgIe6Ktk=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-AWZIDtBhng5wGFLjzi9XnQ/5gVLLudZ0zBsMgIe6Ktk="
+        }
+      ]
+    },
+    {
+      "Route": "Web API Consumer (Department Data).html",
+      "AssetFile": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/wwwroot/Web API Consumer (Department Data).html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5250"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"AWZIDtBhng5wGFLjzi9XnQ/5gVLLudZ0zBsMgIe6Ktk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 30 Oct 2025 08:36:53 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-AWZIDtBhng5wGFLjzi9XnQ/5gVLLudZ0zBsMgIe6Ktk="
+        }
+      ]
+    },
+    {
+      "Route": "Web API Consumer (Department Data).html.gz",
+      "AssetFile": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/obj/Debug/net9.0/compressed/ors2muqapl-pub0yiks9r.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1957"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"0Pa7ncFsAFoqtHybLsR1lVdUKVxUg6M/QH89LVSfySo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 30 Oct 2025 08:36:53 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-0Pa7ncFsAFoqtHybLsR1lVdUKVxUg6M/QH89LVSfySo="
+        }
+      ]
+    },
+    {
+      "Route": "Web API Consumer (Department Data).pub0yiks9r.html",
+      "AssetFile": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/obj/Debug/net9.0/compressed/ors2muqapl-pub0yiks9r.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000510725230"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1957"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"0Pa7ncFsAFoqtHybLsR1lVdUKVxUg6M/QH89LVSfySo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 30 Oct 2025 08:36:53 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"AWZIDtBhng5wGFLjzi9XnQ/5gVLLudZ0zBsMgIe6Ktk=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "pub0yiks9r"
+        },
+        {
+          "Name": "label",
+          "Value": "Web API Consumer (Department Data).html"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-AWZIDtBhng5wGFLjzi9XnQ/5gVLLudZ0zBsMgIe6Ktk="
+        }
+      ]
+    },
+    {
+      "Route": "Web API Consumer (Department Data).pub0yiks9r.html",
+      "AssetFile": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/wwwroot/Web API Consumer (Department Data).html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "5250"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"AWZIDtBhng5wGFLjzi9XnQ/5gVLLudZ0zBsMgIe6Ktk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 30 Oct 2025 08:36:53 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "pub0yiks9r"
+        },
+        {
+          "Name": "label",
+          "Value": "Web API Consumer (Department Data).html"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-AWZIDtBhng5wGFLjzi9XnQ/5gVLLudZ0zBsMgIe6Ktk="
+        }
+      ]
+    },
+    {
+      "Route": "Web API Consumer (Department Data).pub0yiks9r.html.gz",
+      "AssetFile": "/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/obj/Debug/net9.0/compressed/ors2muqapl-pub0yiks9r.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1957"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"0Pa7ncFsAFoqtHybLsR1lVdUKVxUg6M/QH89LVSfySo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Thu, 30 Oct 2025 08:36:53 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "pub0yiks9r"
+        },
+        {
+          "Name": "label",
+          "Value": "Web API Consumer (Department Data).html.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-0Pa7ncFsAFoqtHybLsR1lVdUKVxUg6M/QH89LVSfySo="
         }
       ]
     }

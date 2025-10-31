@@ -52,7 +52,6 @@ namespace my_api.Controllers
 
             if (user is not null && await _userManager.CheckPasswordAsync(user, dto.Password))
             {
-                // return Ok("Token");
                 //payload Data
                 //add Claim
                 //add roles in Claim

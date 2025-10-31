@@ -49,6 +49,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
+app.UseCors(e => e.AllowAnyHeader().AllowAnyMethod().AllowAnyOrigin());
 
 // 💡 CORRECT ORDER IS CRITICAL FOR SECURITY MIDDLEWARE!
 

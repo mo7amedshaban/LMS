@@ -14,9 +14,12 @@ namespace my_api
         public MappingProfile()
         {
             CreateMap<RegisterDto,AppUser>()
-                .ForMember(dest => dest.PasswordHash, opt => opt.Ignore())
+                .ForMember(dest => dest.PasswordHash, opt => opt.Ignore()) // done with _usermanger.create for security
                 .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.Email))
             .ReverseMap();
+            
+            CreateMap<Student,StudentDto>().ReverseMap();
+            CreateMap<Department,DepartmentDto>().ReverseMap();
             
         }
         

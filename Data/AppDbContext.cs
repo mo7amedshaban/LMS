@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using my_api.Models;
@@ -13,6 +14,20 @@ namespace my_api.Data
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+            builder.Entity<AppUser>().ToTable("Users","Security");
+            
+            builder.Entity<IdentityRole>().ToTable("Roles", "Security");
+
+            builder.Entity<IdentityUserRole<string>>().ToTable("UserRoles", "Security");
+
+            builder.Entity<IdentityUserClaim<string>>().ToTable("UserClaims", "Security");
+            
+            builder.Entity<IdentityUserLogin<string>>().ToTable("UserLogins", "Security");
+            
+            builder.Entity<IdentityRoleClaim<string>>().ToTable("RoleClaims", "Security");
+
+            builder.Entity<IdentityUserToken<string>>().ToTable("UserTokens", "Security");
+            
             
             // seed function
             SeedData(builder);

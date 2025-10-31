@@ -347,3 +347,4 @@
 /Users/mohamedshaban/Desktop/ITI/WebApp/my-api/bin/Debug/net9.0/tr/Microsoft.CodeAnalysis.Scripting.resources.dll
 /Users/mohamedshaban/Desktop/ITI/WebApp/my-api/bin/Debug/net9.0/zh-Hans/Microsoft.CodeAnalysis.Scripting.resources.dll
 /Users/mohamedshaban/Desktop/ITI/WebApp/my-api/bin/Debug/net9.0/zh-Hant/Microsoft.CodeAnalysis.Scripting.resources.dll
+/Users/mohamedshaban/Desktop/ITI/WebApp/my-api/obj/Debug/net9.0/compressed/ors2muqapl-pub0yiks9r.gz

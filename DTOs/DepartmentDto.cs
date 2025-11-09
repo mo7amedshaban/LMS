@@ -13,3 +13,4 @@ public class DepartmentDto
     public string? Manager { get; set; }
     public string? Location { get; set; }
 }
+

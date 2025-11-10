@@ -33,6 +33,7 @@ public static class CustomJwtAuthExtention
                 IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:Key"]!)), // 💡 إضافة ! لضمان عدم تمرير Null
                 
                 // 4. لا حاجة للتحقق من تاريخ الانتهاء (Lifetime) بشكل صريح، حيث أن ValidateLifetime = true هي القيمة الافتراضية
+                ClockSkew = TimeSpan.Zero // تقليل فترة السماح لتجنب التأخيرات الزمنية    
               
             };
         });

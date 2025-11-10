@@ -20,18 +20,18 @@ public static class CustomSwaggerJwtAuthExtension
                     } 
                 });
 
-            // 1. Define the Security Scheme
+            // Use ApiKey scheme so Swagger sends exactly what user types in the Authorization header.
             option.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
             {
-                In = ParameterLocation.Header,
-                Description = "Please enter JWT Token here. Example: token without Bearer",
+                Description = "Enter 'Bearer {token}' (include the word 'Bearer' followed by a space and the token).\nExample: 'Bearer eyJhbGciOi...'",
                 Name = "Authorization",
-                Type = SecuritySchemeType.Http,
-                BearerFormat = "JWT",
-                Scheme = "Bearer"
+                In = ParameterLocation.Header,
+                Type = SecuritySchemeType.ApiKey,
+                Scheme = "Bearer",
+                BearerFormat = "JWT"
             });
 
-            // 2. Apply Security Requirement
+            // Apply Security Requirement
             option.AddSecurityRequirement(new OpenApiSecurityRequirement
             {
                 {

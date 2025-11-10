@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using my_api.Data;
 using my_api.Extentions;
 using my_api.Models;
+using my_api.Repositories;
+using my_api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +19,10 @@ builder.Services.AddIdentity<AppUser, IdentityRole>()
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
 );
+
+// Register application services
+builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 // AutoMapper Registration
 builder.Services.AddAutoMapper(cfg => { }, typeof(Program).Assembly);
@@ -36,16 +42,17 @@ var app = builder.Build();
 // --- 2. MIDDLEWARE CONFIGURATION ---
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-    app.MapOpenApi();
-}
+// Always enable Swagger UI (useful for local testing). In production you may want to guard this with a config flag.
+app.UseSwagger();
+app.UseSwaggerUI();
+app.MapOpenApi();
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseCors(e => e.AllowAnyHeader().AllowAnyMethod().AllowAnyOrigin());
+
+// Insert normalization middleware BEFORE authentication
+app.UseMiddleware<my_api.Extentions.AuthorizationNormalizationMiddleware>();
 
 // 💡 CORRECT ORDER IS CRITICAL FOR SECURITY MIDDLEWARE!
 

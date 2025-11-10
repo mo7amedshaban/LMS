@@ -13,6 +13,7 @@ public class AppDbContext : IdentityDbContext<AppUser>
 
     public DbSet<Student> Students { get; set; }
     public DbSet<Department> Departments { get; set; }
+    public DbSet<RefreshToken> RefreshTokens { get; set; } // add DbSet for RefreshToken
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -36,6 +37,18 @@ public class AppDbContext : IdentityDbContext<AppUser>
         SeedData(builder);
         // seed Roles function
         SeedRoles(builder);
+
+        // configure RefreshToken entity and relationship
+        builder.Entity<RefreshToken>(b =>
+        {
+            b.HasKey(t => t.Id);
+            b.Property(t => t.Token).IsRequired();
+            b.HasOne(t => t.AppUser)
+             .WithMany(u => u.RefreshTokens)
+             .HasForeignKey(t => t.AppUserId)
+             .IsRequired()
+             .OnDelete(DeleteBehavior.Cascade);
+        });
     }
 
 

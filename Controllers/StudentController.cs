@@ -1,9 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using my_api.Data;
 using my_api.Models;
-// using Microsoft.AspNetCore.JsonPatch;
+using my_api.Services;
 
 namespace my_api.Controllers;
 
@@ -12,55 +11,46 @@ namespace my_api.Controllers;
 [Authorize]
 public class StudentController : ControllerBase
 {
-    private readonly AppDbContext db;
+    private readonly IStudentService _service;
 
-    public StudentController(AppDbContext _db)
+    public StudentController(IStudentService service)
     {
-        db = _db;
+        _service = service;
     }
 
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        return Ok(await db.Students.ToListAsync());
+        return Ok(await _service.GetAllAsync());
     }
 
     [HttpPost]
     public async Task<IActionResult> Add(Student student)
     {
-        await db.Students.AddAsync(student);
-        await db.SaveChangesAsync();
-        return Ok(student);
+        var created = await _service.CreateAsync(student);
+        return Ok(created);
     }
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
-        var student = await db.Students.FindAsync(id);
-        if (student == null) return NotFound();
-        db.Students.Remove(student);
-        await db.SaveChangesAsync();
+        var deleted = await _service.DeleteAsync(id);
+        if (!deleted) return NotFound();
         return NoContent();
     }
 
     [HttpPut]
     public async Task<IActionResult> Update(Student obj)
     {
-        var student = await db.Students.SingleOrDefaultAsync(s => s.StudentId == obj.StudentId);
-        if (student == null) return NotFound();
-        // student.StudentId = obj.StudentId;
-        student.Name = obj.Name;
-        student.Age = obj.Age;
-        student.Address = obj.Address;
-        student.Image = obj.Image;
-        await db.SaveChangesAsync();
-        return Ok(student);
+        var updated = await _service.UpdateAsync(obj);
+        if (updated == null) return NotFound();
+        return Ok(updated);
     }
 
     [HttpGet("{id}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var student = await db.Students.FindAsync(id);
+        var student = await _service.GetByIdAsync(id);
         if (student == null) return NotFound();
         return Ok(student);
     }
@@ -68,36 +58,7 @@ public class StudentController : ControllerBase
     [HttpGet("search/{name}")]
     public async Task<IActionResult> GetByName(string name)
     {
-        var students = await db.Students
-            .Where(s => s.Name.Contains(name))
-            .ToListAsync();
-
+        var students = await _service.GetByNameAsync(name);
         return Ok(students);
     }
-    // [HttpPatch("{id}")]
-
-    // public async Task<IActionResult> Patch([FromRoute]int id, [FromBody] JsonPatchDocument<Student> patchDoc)
-    // {
-    //     if (patchDoc == null)
-    //     {
-    //         return BadRequest();
-    //     }
-
-    //     var student = await db.Students.FindAsync(id);
-    //     if (student == null)
-    //     {
-    //         return NotFound();
-    //     }
-
-    //     patchDoc.ApplyTo(student, ModelState);
-
-    //     if (!ModelState.IsValid)
-    //     {
-    //         return BadRequest(ModelState);
-    //     }
-
-    //     await db.SaveChangesAsync();
-
-    //     return Ok(student);
-    // }
 }
